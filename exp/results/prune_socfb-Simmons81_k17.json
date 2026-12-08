@@ -1,0 +1,102 @@
+{
+ "dataset": "socfb-Simmons81",
+ "k": 17,
+ "trivial_acc": 0.97134973593086,
+ "rows": [
+  {
+   "name": "Refined alone (logit > 0.5)",
+   "acc": 0.9846665329167981,
+   "mcc": 0.6877816249835427,
+   "f1": 0.6829259531976797,
+   "rules": 1,
+   "conditions": 1
+  },
+  {
+   "name": "Full grid TSK-DE",
+   "acc": 0.9846708754450005,
+   "mcc": 0.6936545610819154,
+   "f1": 0.6936083046904836,
+   "rules": 128,
+   "conditions": 896
+  },
+  {
+   "name": "Compact DE (lam_rule=0)",
+   "acc": 0.984663058894236,
+   "mcc": 0.6887546246296837,
+   "f1": 0.6849363949401417,
+   "rules": 3,
+   "conditions": 17,
+   "rule_text": [
+    "IF logit IS HIGH AND z_min IS LOW AND deg_pa IS LOW AND same_comm IS LOW THEN neighbour = 1.00",
+    "IF logit IS HIGH AND est_min IS HIGH AND est_max IS LOW AND z_min IS LOW AND deg_pa IS HIGH AND same_comm IS HIGH THEN neighbour = 0.21",
+    "IF logit IS LOW AND est_min IS LOW AND est_max IS HIGH AND z_min IS LOW AND knn_ratio_max IS LOW AND deg_pa IS HIGH AND same_comm IS HIGH THEN neighbour = 0.05",
+    "(default: not neighbours, weight 0.005)"
+   ],
+   "mfs": [
+    "logit: HIGH = sigmoid(23.3 * (x - 0.64))",
+    "est_min: HIGH = sigmoid(53.0 * (x - 0.78))",
+    "est_max: HIGH = sigmoid(6.5 * (x - 0.37))",
+    "z_min: HIGH = sigmoid(2.0 * (x - 0.79))",
+    "knn_ratio_max: HIGH = sigmoid(2.7 * (x - 0.36))",
+    "deg_pa: HIGH = sigmoid(16.8 * (x - 0.94))",
+    "same_comm: HIGH = sigmoid(3.0 * (x - 0.77))"
+   ],
+   "lam_rule": 0,
+   "lam_cond": 0
+  },
+  {
+   "name": "Compact DE (lam_rule=0.0002)",
+   "acc": 0.9846760864788436,
+   "mcc": 0.694024030651314,
+   "f1": 0.694147829704618,
+   "rules": 1,
+   "conditions": 4,
+   "rule_text": [
+    "IF logit IS HIGH AND est_max IS LOW AND deg_pa IS HIGH AND same_comm IS HIGH THEN neighbour = 0.87",
+    "(default: not neighbours, weight 0.009)"
+   ],
+   "mfs": [
+    "logit: HIGH = sigmoid(31.6 * (x - 0.57))",
+    "est_max: HIGH = sigmoid(2.0 * (x - 1.00))",
+    "deg_pa: HIGH = sigmoid(20.3 * (x - 0.24))",
+    "same_comm: HIGH = sigmoid(2.8 * (x - 0.00))"
+   ],
+   "lam_rule": 0.0002,
+   "lam_cond": 5e-05
+  },
+  {
+   "name": "Compact DE (lam_rule=0.001)",
+   "acc": 0.9846656644111575,
+   "mcc": 0.6917529984591955,
+   "f1": 0.6904302696637094,
+   "rules": 1,
+   "conditions": 1,
+   "rule_text": [
+    "IF logit IS HIGH THEN neighbour = 0.87",
+    "(default: not neighbours, weight 0.003)"
+   ],
+   "mfs": [
+    "logit: HIGH = sigmoid(30.0 * (x - 0.66))"
+   ],
+   "lam_rule": 0.001,
+   "lam_cond": 0.00025
+  },
+  {
+   "name": "Compact DE (lam_rule=0.003)",
+   "acc": 0.9846674014224386,
+   "mcc": 0.6917154689133983,
+   "f1": 0.6903350289422908,
+   "rules": 1,
+   "conditions": 1,
+   "rule_text": [
+    "IF logit IS HIGH THEN neighbour = 0.79",
+    "(default: not neighbours, weight 0.004)"
+   ],
+   "mfs": [
+    "logit: HIGH = sigmoid(45.5 * (x - 0.58))"
+   ],
+   "lam_rule": 0.003,
+   "lam_cond": 0.001
+  }
+ ]
+}
